@@ -136,7 +136,7 @@ public sealed partial class EnergySellerSystem : EntitySystem
 
     private static int GetEnergyPrice(BatteryComponent battery, EnergySellerComponent seller, PowerNetworkBatteryComponent netBatt)
     {
-        var timeMulty = (seller.LastSell - DateTime.Now).TotalMinutes > 2f ? (seller.LastSell - DateTime.Now).Minutes * 1.5 : 1;
+        var timeMulty = (DateTime.Now - seller.LastSell).TotalMinutes > seller.TimeForMinus ? (DateTime.Now - seller.LastSell).Minutes * 1.5 : 1;
         var multi = ((battery.MaxCharge / seller.AdditionalCoefficient + 1) * (netBatt.MaxChargeRate >= battery.MaxCharge ? 1 : (netBatt.MaxChargeRate / battery.MaxCharge)) / timeMulty);
         return (int)Math.Round(battery.PricePerJoule * battery.MaxCharge * (multi > 10 ? 10 : multi));
     }

@@ -15,6 +15,10 @@ public sealed partial class EnergySellerComponent : Component
     /// </summary>
     [DataField]
     public int AdditionalCoefficient = 1000000;
+
+    [DataField]
+    public float TimeForMinus = 2f;
+
     [DataField]
     public string Account = "Engineering";
     [DataField]
